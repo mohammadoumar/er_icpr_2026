@@ -58,6 +58,8 @@ LLaMA-Factory/
 **/logs
 **/training_logs/
 **/datasets/
+**/saved_models/
+**/model_args/
 **/adapter_model.safetensors
 **/tokenizer.json
 **/optimizer.pt
@@ -65,3 +67,7 @@ LLaMA-Factory/
 .vscode
 dir_structure.txt
 *.code-workspace
+
+*.json
+/bert
+/Utilisateurs/umushtaq/emorec_work/icpr_2026/output_dirs_dd_ft
