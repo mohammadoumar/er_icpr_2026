@@ -1,6 +1,15 @@
 # 📣 Introduction 📣
 
-**Sentiment Analysis and Emotion Classification in Comics using LLMs and VLMs:** This ongoing project addresses sentiment analysis and emotion classification in comics using large langauge models (LLMs). We reformulate emotion classification in comics as a *text generation task* where the LLM is prompted to generate the emotion label for utterance(s). We implement emotion classification as *zero-shot classification* (ZSC), *in-context learning* (ICL) and *fine-tuning* (FT).
+**Scene-aware Emotion Recognition in Comics with LLMs:** Comics are an artistic device that express evolving emotional narratives through both visual and textual media. Emotion recognition (ER) is essential for understanding the intricate emotional and character development arcs in comics. To further advance emotion recognition in comics, we introduce EmoComics35, a genre-diverse dataset consisting of 35 comic albums where utterances are annotated with character identity and fine-grained multi-class emotion labels. For rigorous evaluation of EmoComics35 dataset, we design extensive experiments based on three LLM generation techniques: zero-shot learning, in-context learning and scene-aware fine-tuning, where we reformulate emotion recognition from text classification to a text generation task. For all three techniques, we experiment with popular open-weight LLMs: LLaMA, Qwen, Gemma, Phi, Mistral and Falcon. To best capture the dynamic emotional narratives in comics, we operate on two contextual scales for emotion recognition: utterance-level and page-level. We integrate visual cues into emotion recognition in two ways: for in-context learning, we use image encoding similarity with CLIP vision model. Furthermore, in fine-tuning, we introduce `scene-awareness' by generating comic page scene descriptions using LLaMA-3.2-Vision. For comparative evaluation, we also experiment with EmoryNLP, MELD and DailyDialogue emotion recognition datasets for all three generation techniques. Our results indicate that our scene-aware fine-tuning approach outperforms other techniques for emotion recognition in EmoComics35. Moreover, comparison with other datasets shows that our approach performs better for the more challenging multi-label emotion recognition task. Our work will facilitate further research in emotion recognition in comics and other visual art, enhancing comics translation and advancing emotionally-aware comics accessibility.
+<br>
+
+**Authors:** Umer Mushtaq<sup>1</sup>, Jean-Christophe Burie<sup>1</sup>, Antoine Doucet<sup>1,2</sup>, Christophe Rigaud<sup>1,3</sup>
+
+**Institutions:**
+- <sup>1</sup> L3I Laboratory, SAIL Joint Laboratory, La Rochelle Université, 17042 La Rochelle CEDEX 1, France
+- <sup>2</sup> Faculty of Computer and Information Science, Večna pot 113, University of Ljubljana, SI-1000 Ljubljana, Slovenia
+- <sup>3</sup> Mangas.io, 14000 Caen, France
+
 <br>
 
 # 📂 Repository Structure
@@ -79,7 +88,7 @@ We experiment with the following models:
 
 We experiment with three datasets:
 
-1) **Comics:** Comics dataset consists of 35 annotated Comics titles. We use the Eckman emotions model which consists of six bases emotions: *Anger (AN)*, *Disgust (DI)*, *Fear (FE)*, *Sadness (SA)*, *Surprise (SU)*, *Joy (JO)* and *Neutral*. The 35 titles consist of 7,129 annotated utterances. Of these, the train set comprises of 5803 utterances and the test set of 1326 utterances.
+1) **EmoComics35:** Comics dataset consists of 35 annotated Comics titles. We use the Eckman emotions model which consists of six bases emotions: *Anger (AN)*, *Disgust (DI)*, *Fear (FE)*, *Sadness (SA)*, *Surprise (SU)*, *Joy (JO)* and *Neutral*. The 35 titles consist of 7,129 annotated utterances. Of these, the train set comprises of 5803 utterances and the test set of 1326 utterances.
 2) **EmoryNLP:** EmoryNLP dataset consists of 97 episodes, 897 scenes, and 12,606 utterances based on the popular TV show called Friends, where each utterance is annotated with one of the seven emotions borrowed from the six primary emotions in the Willcox (1982)’s feeling wheel, sad, mad, scared, powerful, peaceful, joyful, and a default emotion of neutral.
 3) **MELD:** Multimodal EmotionLines Dataset (MELD) consists of more than 1400 dialogues and 13000 utterances from Friends TV series.
 
@@ -91,7 +100,6 @@ We finetune LLMs for the Comics dataset on three context levels:
 
 1) **Utterance level classification:** Every raw utterance in the comics titles is classified into one or more of the emotion classes, with no additiona context given.
 2) **Page level classification:** Every raw utterance in the comics titles is classified into one or more of the emotion classes, with additional context on the page level provided as input to the LLM.
-3) **Title level classification:** Every raw utterance in the comics titles is classified into one or more of the emotion classes, with additional context on the page complete book level provided as input to the LLM.
 
 <br>
 
