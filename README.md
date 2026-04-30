@@ -110,7 +110,7 @@ We use LLMs for three classification tasks:
 
 # ⌨️ Prompts
 
-For all three modalities, we experiment with different prompting techniques.
+For all three modalities, we experiment with different prompting techniques. Here is an example:
 
 1) **Zero-Shot Classification (ZSC):** The prompt used for **LLaMA** and **Qwen** models is given below:
 
