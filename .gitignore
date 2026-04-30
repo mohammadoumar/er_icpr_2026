@@ -60,6 +60,9 @@ LLaMA-Factory/
 **/datasets/
 **/saved_models/
 **/model_args/
+**/notebooks/
+**/results/
+emory_nlp_ICL/
 **/adapter_model.safetensors
 **/tokenizer.json
 **/optimizer.pt
