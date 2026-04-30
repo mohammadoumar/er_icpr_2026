@@ -7,50 +7,54 @@
 
 This repository is organized as follows:
 
-1) **bert:** this directory contains the implementation of BERT finetuning.
-2) **data:** this directory contains the datasets used for the experiments.
-3) **emory_nlp:** this directory contains the implementation for the Emory NLP dataset.
-4) **finetuning:** this directory contains the implementation of LLM finetuning for comics. 
-5) **incontext_learning:** this directory contains the implementation of in-context learning with LLMs.
-6) **meld:** this directory contains the implementation for the MELD dataset.
-7) **zeroshot:** this directory contains the implementation of zero-shot classification for comics using LLMs.
+1) **comics_FT:** this directory contains the implementation of LLM fine-tuning for the Comics dataset.
+2) **comics_ICL:** this directory contains the implementation of in-context learning for the Comics dataset.
+3) **comics_ZSL:** this directory contains the implementation of zero-shot classification for the Comics dataset.
+4) **data:** this directory contains the datasets used for the experiments.
+5) **ddialogue:** this directory contains the implementation for the DailyDialogue dataset.
+6) **emory_nlp_FT:** this directory contains the implementation of LLM fine-tuning for the Emory NLP dataset.
+7) **emory_nlp_ZSL:** this directory contains the implementation of zero-shot classification for the Emory NLP dataset.
+8) **ft_native:** this directory contains the implementation of native fine-tuning.
+9) **meld_FT:** this directory contains the implementation of LLM fine-tuning for the MELD dataset.
+10) **meld_ZSL:** this directory contains the implementation of zero-shot classification for the MELD dataset.
 
 <br>
 
 ```
 .
-├── bert
-│   ├── notebooks
+├── comics_FT
+│   ├── model_args
+│   ├── saved_models
+│   ├── scripts
+│   └── utils
+├── comics_ICL
+│   ├── scripts
+│   └── utils
+├── comics_ZSL
+│   ├── scripts
+│   └── utils
 ├── data
-├── emory_nlp
+├── ddialogue
 │   ├── model_args
-│   ├── notebooks
 │   ├── saved_models
-│   ├── scripts
-├── finetuning
-│   ├── saved_models
-│   ├── model_args
-│   ├── notebooks
-│   ├── scripts
-│   └── utils
-├── incontext_learning
-│   ├── notebooks
-│   ├── results
-│   ├── scripts
-│   └── utils
-├── meld
+│   └── scripts
+├── emory_nlp_FT
 │   ├── model_args
-│   ├── notebooks
 │   ├── saved_models
+│   └── scripts
+├── emory_nlp_ZSL
 │   ├── scripts
-└── zeroshot
-    ├── notebooks
-    ├── results
+│   └── utils
+├── ft_native
+├── meld_FT
+│   ├── model_args
+│   ├── saved_models
+│   └── scripts
+└── meld_ZSL
     ├── scripts
     └── utils
 
 ```
-
 <br>
 
 # ⛓️ Models
