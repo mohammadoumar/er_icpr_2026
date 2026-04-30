@@ -10,6 +10,8 @@
 - <sup>2</sup> Faculty of Computer and Information Science, Večna pot 113, University of Ljubljana, SI-1000 Ljubljana, Slovenia
 - <sup>3</sup> Mangas.io, 14000 Caen, France
 
+**Accepted at:** 28th International Conference on Pattern Recognition (ICPR), Lyon, France, 2026.
+
 <br>
 
 # 📂 Repository Structure
