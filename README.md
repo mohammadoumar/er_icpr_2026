@@ -181,6 +181,70 @@ bash setup.sh
 
 <br>
 
+# 🚀 Getting Started
+
+### 1. Set up the environment
+
+```bash
+git clone https://github.com/mohammadoumar/er_icpr_2026.git
+cd er_icpr_2026
+
+# Installs LLaMA-Factory into ./LLaMA-Factory together with the pinned dependencies
+bash setup.sh
+```
+
+### 2. Data
+
+`data/` holds the EmoComics35 annotations (`emocomics35.csv`), the comic page scene descriptions and the summaries. The prepared experiment files are not tracked in git; the scripts read them from:
+
+| Experiments | Expected location |
+|---|---|
+| Comics zero-shot | `dataset_files/comics_dataset.csv` (utterance level), `dataset_files/comics_dataset_pg.csv` (page level) |
+| Comics in-context learning | `comics_ICL/datasets/comics_data_processed.csv` |
+| Comics fine-tuning | `comics_FT/datasets/comics35_utterance_*.json` (LLaMA-Factory format) |
+| MELD, EmoryNLP zero-shot | `meld_ZSL/data_files/`, `emory_nlp_ZSL/data_files/` |
+| MELD, EmoryNLP, DailyDialogue fine-tuning | `<folder>/datasets/` |
+
+### 3. Run the experiments
+
+The scripts resolve their paths from the folder they are run in, so run each one from its `scripts/` folder.
+
+**Zero-shot classification** takes the model as argument:
+
+```bash
+cd comics_ZSL/scripts
+python zeroshot_classification.py unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit            # utterance level
+python zeroshot_classification_pg.py unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit         # page level
+python zeroshot_classification_pg_scenedesc.py unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit  # page level + scene descriptions
+```
+
+`meld_ZSL/scripts/zeroshot_classification.py` and `emory_nlp_ZSL/scripts/zeroshot_classification_cp.py` work the same way for MELD and EmoryNLP.
+
+**In-context learning** takes the model and the number of examples `k`:
+
+```bash
+cd comics_ICL/scripts
+python icl.py unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit 3
+```
+
+**Fine-tuning** uses LLaMA-Factory. Set `BASE_MODEL` (and the dataset file names) at the top of the script, then run it:
+
+```bash
+cd comics_FT/scripts
+python finetune.py       # utterance level
+python finetune_pg.py    # page level with scene descriptions
+```
+
+`meld_FT/scripts/finetune.py`, `emory_nlp_FT/scripts/finetune.py` and `ddialogue/scripts/fine_tune.py` fine-tune on MELD, EmoryNLP and DailyDialogue.
+
+**Scene descriptions** for comic pages are generated with LLaMA-3.2-Vision by `comics_ZSL/scripts/scene_description_llamavision.py`.
+
+A few scripts (`comics_ZSL/scripts/scene_description_llamavision.py`, `comics_ZSL/scripts/zeroshot_classification_pg_scenedesc.py`, `ft_native/ft_unsloth.py`) read their input from absolute paths on our cluster: update those paths before running them.
+
+Predictions and classification reports are written to each folder's `results/` or `saved_models/` folder. `utils/parse_results.py` in each folder collects the reports of all runs into one JSON file.
+
+<br>
+
 # 💻 Platform and Compute
 
 - For fine-tuning LLMs, we use [**LLaMA-Factory.**](https://github.com/hiyouga/LLaMA-Factory)

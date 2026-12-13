@@ -24,9 +24,9 @@ done
 
 
 for args in "${arguments[@]}"; do
-    echo "Running emo_classification_finetune.py with arguments: $args"
+    echo "Running finetune.py with arguments: $args"
 
-    python3 notebooks/emo_classification_finetune.py $args
+    python3 finetune.py $args
 
 
     if [ $? -ne 0 ]; then
@@ -34,5 +34,5 @@ for args in "${arguments[@]}"; do
         continue 
     fi
 
-    echo -e  "Successfully ran emo_classification_finetune.py with arguments: $args \n \n  *************** \n"
+    echo -e  "Successfully ran finetune.py with arguments: $args \n \n  *************** \n"
 done

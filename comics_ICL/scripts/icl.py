@@ -7,7 +7,7 @@ import pandas as pd
 sys.path.append('../')
 
 from pathlib import Path
-from tqdm.notebook import tqdm
+from tqdm import tqdm
 from sklearn.metrics import classification_report
 from transformers import AutoTokenizer, AutoModel, AutoModelForCausalLM
 

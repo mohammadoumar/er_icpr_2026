@@ -15,7 +15,6 @@ pip uninstall -y bitsandbytes
 pip install --upgrade bitsandbytes
 
 pip install tqdm
-pip install ipywidgets
 pip install scikit-learn
 
 pip install --upgrade transformers
